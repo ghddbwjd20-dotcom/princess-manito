@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffe1f0">
 <title>👑 공주들의 마니또 정하기 🎄</title>
+<meta name="description" content="크리스마스 쓸모없는 선물 대작전! 봉투를 열어 내 마니또를 확인해요 💌">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ghddbwjd20-dotcom.github.io/princess-manito/">
+<meta property="og:title" content="👑 공주들의 마니또 정하기 🎄">
+<meta property="og:description" content="크리스마스 쓸모없는 선물 대작전! 봉투를 열어 내 마니또를 확인해요 💌">
+<meta property="og:image" content="https://ghddbwjd20-dotcom.github.io/princess-manito/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -257,6 +267,7 @@
   .share-list .btn,.share-box .row .btn{min-height:38px;padding:6px 12px;font-size:15px;box-shadow:0 3px 0 #d94f95}
   .share-list .btn.ghost,.share-box .row .btn.ghost{box-shadow:0 3px 0 var(--pink2)}
   .share-box .row{justify-content:flex-start}
+  .share-av{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px}
   .share-box .row .btn{flex:none;min-width:0}
   #resultCard.personal .actions,#resultCard.personal .progress,#resultCard.personal .bar{display:none}
   #resultCard.personal .grid{grid-template-columns:minmax(0,220px);justify-content:center}
@@ -317,7 +328,7 @@
     <div class="hint" id="resultHint" style="margin:-4px 0 14px">자기 이름 봉투를 눌러서 <b>혼자만</b> 확인하세요! 다른 공주님들은 눈 감기 🙈</div>
     <div class="grid" id="grid"></div>
     <div class="actions">
-      <button class="btn" id="shareBtn">🔗 친구들한테 결과 링크 보내기</button>
+      <button class="btn" id="shareBtn">💬 단톡방에 링크 보내기</button>
       <button class="btn lilac" id="redrawBtn">🔄 다시 뽑기</button>
       <button class="btn ghost" id="editBtn">✏️ 공주님 추가/빼기</button>
       <button class="btn ghost" id="showAllBtn">📜 전체 공개</button>
@@ -767,20 +778,12 @@ function openShare(justDrawn){
     <h3>${justDrawn?'마니또 완성! 링크 보내기':'결과 링크 보내기'}</h3>
     <p>뽑은 결과가 링크에 담겨 있어서<br>누가 어디서 열어도 <b>똑같은 마니또</b>가 나와요!</p>
     <div class="share-box">
-      <b>💌 한 명씩 보내는 비밀 링크 (추천)</b>
-      <small>각자에게 보내면 자기 봉투 하나만 보여요</small>
-      <ul class="share-list">${names.map(n=>`
-        <li>${ava(n,'sm')}<span class="sn">${esc(n)}</span>
-          <button class="btn small ghost" data-copy="${esc(personalUrl(n))}">복사</button>
-          <button class="btn small" data-share="${esc(personalUrl(n))}" data-title="${esc(n)} 공주님의 비밀 마니또 편지 💌">보내기</button></li>`).join('')}
-      </ul>
-    </div>
-    <div class="share-box">
-      <b>👭 다같이 보는 단체 링크</b>
-      <small>단톡방에 올리고 각자 자기 이름 봉투만 열기 (약속!)</small>
+      <b>👭 단톡방에 올릴 링크</b>
+      <small>링크를 열면 모두의 봉투가 보여요. 각자 자기 이름 봉투만 열기 약속! 🤙</small>
+      <div class="share-av">${names.map(n=>ava(n,'sm')).join('')}</div>
       <div class="row">
-        <button class="btn small ghost" data-copy="${esc(groupUrl())}">복사</button>
-        <button class="btn small lilac" data-share="${esc(groupUrl())}" data-title="👑 공주들의 마니또 편지함">보내기</button>
+        <button class="btn small ghost" data-copy="${esc(groupUrl())}">🔗 링크 복사</button>
+        <button class="btn small lilac" data-share="${esc(groupUrl())}" data-title="👑 공주들의 마니또 편지함 💌">💬 카톡으로 보내기</button>
       </div>
     </div>
     <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="closeModal()">닫기</button></div>`);
